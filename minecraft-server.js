@@ -145,6 +145,73 @@ window.MinecraftServer = class {
 
             window.saveSetting('mcsrv-table', JSON.stringify(data), false);
         };
+
+        window.mcsrvExportList = function() {
+            const table = document.querySelector('.minecraft-server-content-list').children[0];
+
+            let data = [];
+            let skip = true;
+
+            for (let row of table.rows) {
+                const addr = row.cells[0].textContent;
+                const label = row.cells[1].textContent;
+
+                if (!skip) {
+                    data.push({
+                        addr: addr,
+                        label: label
+                    });
+                }
+
+                if (skip) {
+                    skip = false;
+                }
+            }
+
+            const filename = `minecraft-server-${Date.now()}.json`;
+            const json = JSON.stringify(data, null, 4);
+            const blob = new Blob([json], { type: "application/json" });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+
+            URL.revokeObjectURL(link.href);
+        };
+
+        window.mcsrvImportList = function() {
+            const elem = document.createElement('input');
+            elem.type = 'file';
+            elem.accept = 'application/json';
+
+            elem.onchange = function(event) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    try {
+                        const list = JSON.parse(e.target.result);
+                        
+                        for (let i = 0; i < list.length; i++) {
+                            const item = list[i];
+                            const address = item.addr.split(':')[0];
+                            const port = item.addr.split(':')[1];
+
+                            window.mcsrvAddServer(address, port, item.label);
+                        }
+
+                        window.notify('Minecraft Server', 'Successfully imported server list.');
+                    } catch (error) {
+                        console.error(error);
+                    }
+                };
+
+                reader.readAsText(file);
+            };
+
+            elem.click();
+        };
     }
 
     /**
@@ -281,6 +348,7 @@ window.MinecraftServer = class {
                 <div class="minecraft-server-statusbar">
                     <div class="status-bar">
                         <p class="status-bar-field"></p>
+                        <p class="status-bar-field minecraft-server-status-bar-field-right"><a href="javascript:void(0);" title="Export server list" onclick="window.mcsrvExportList();">💾</a>&nbsp;<a href="javascript:void(0);" title="Import server list" onclick="window.mcsrvImportList();">📥</a></p>
                     </div>
                 </div>
 			</div>
@@ -546,6 +614,21 @@ window.MinecraftServer = class {
                 .minecraft-server-statusbar p.status-bar-field {
                     padding-top: 5px;
                 }
+            }
+
+            .minecraft-server-status-bar-field-right {
+                position: absolute;
+                right: 5px;
+                top: -2px;
+                box-shadow: unset;
+            }
+
+            .minecraft-server-status-bar-field-right a {
+                text-decoration: none;
+            }
+
+            .minecraft-server-status-bar-field-right a:hover {
+                text-decoration: none;
             }
         `;
     }
