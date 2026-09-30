@@ -11,7 +11,16 @@ window.MinecraftServer = class {
             document.querySelector('.status-bar-field').innerHTML = text;
         };
 
+        window.mcsrvValidAddress = function(expression) {
+            return (expression.length >= 2) && (expression.includes('.'));
+        };
+
         window.mcsrvAddServer = function(addr, port, label = 'N/A') {
+            if ((!window.mcsrvValidAddress(addr)) || (isNaN(port))) {
+                window.notify('Minecraft Server', 'Invalid server address or port: ' + addr + ':' + port);
+                return;
+            }
+
             const table = document.querySelector('.minecraft-server-content-list').children[0];
             const body = table.getElementsByTagName('tbody')[0];
 
