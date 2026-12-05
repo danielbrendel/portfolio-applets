@@ -32,6 +32,7 @@ window.Fireworks = class {
         localStorage.removeItem('fireworks-position-y');
         localStorage.removeItem('fireworks-show-enable');
         localStorage.removeItem('fireworks-sound-enable');
+        localStorage.removeItem('fireworks-intensity');
 
         window.fireworksObject.stop();
 
@@ -63,8 +64,10 @@ window.Fireworks = class {
         window.fireworksUpdateSettings = function() {
             const fireworksShowEnable = (parseInt(window.readSetting('fireworks-show-enable'))) ? true : false;
             const fireworksSoundEnable = (parseInt(window.readSetting('fireworks-sound-enable'))) ? true : false;
+            const fireworksIntensity = parseInt(window.readSetting('fireworks-intensity', 50));
 
             const options = {
+                intensity: fireworksIntensity,
                 sound: {
                     enabled: fireworksSoundEnable,
                     volume: {
@@ -89,6 +92,7 @@ window.Fireworks = class {
 
             document.getElementById('fireworks-show-enable').checked = fireworksShowEnable;
             document.getElementById('fireworks-sound-enable').checked = fireworksSoundEnable;
+            document.getElementById('fireworks-intensity').value = fireworksIntensity;
         };
 
         let container = document.getElementById('fireworks-container');
@@ -139,8 +143,8 @@ window.Fireworks = class {
     {
 		const wnd = document.querySelector('#column-window-fireworks');
 		if (wnd) {
-			const xpos = window.saveSetting('fireworks-position-x', wnd.style.left, false);
-			const ypos = window.saveSetting('fireworks-position-y', wnd.style.top, false);
+			window.saveSetting('fireworks-position-x', wnd.style.left, false);
+			window.saveSetting('fireworks-position-y', wnd.style.top, false);
 		}
     }
 
@@ -163,6 +167,11 @@ window.Fireworks = class {
                         <input type="checkbox" id="fireworks-sound-enable" onclick="window.saveSetting(this.id, ((this.checked) ? '1' : '0'), false); window.fireworksUpdateSettings();"/>
                         <label for="fireworks-sound-enable">Enable sound</label>
                     </div>
+
+                    <div class="field-row">
+                        <input type="range" id="fireworks-intensity" min="10" max="200" onchange="window.saveSetting(this.id, this.value, false); window.fireworksUpdateSettings();"/>
+                        <label for="fireworks-intensity">Intensity</label>
+                    </div>
 				</div>
 
                 <div class="fireworks-icon">🎇</div>
@@ -178,8 +187,8 @@ window.Fireworks = class {
     settings()
     {
         return {
-            wndWidth: '220px',
-            wndHeight: '100px',
+            wndWidth: '230px',
+            wndHeight: '115px',
             btnClose: true,
             btnMaximize: false,
             btnMinimize: false
@@ -234,9 +243,14 @@ window.Fireworks = class {
 				font-size: 1.4em;
 			}
 
+            #fireworks-intensity {
+                width: 82px;
+            }
+
             .fireworks-icon {
                 position: relative;
                 display: inline-block;
+                top: -25px;
                 font-size: 2.5em;
                 margin-right: 10px;
             }
