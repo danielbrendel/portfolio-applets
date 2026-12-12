@@ -133,8 +133,14 @@ window.HortusfoxWorkspace = class {
         return `
 			#column-window-hortusfox-workspace .window-body {
 				width: 100%;
-				height: 100%;
+				height: 100.2%;
 			}
+
+            @media screen and (max-width: 768px) {
+                #column-window-hortusfox-workspace .window-body {
+				    height: 100.8%;
+			    }
+            }
 		
 			#hortusfox-workspace-applet {
 			  position: relative;

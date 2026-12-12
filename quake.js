@@ -129,6 +129,12 @@ window.Quake = class {
 				width: 100%;
 				height: 100%;
 			}
+
+            @media screen and (max-width: 768px) {
+                #column-window-quake .window-body {
+				    height: 97%;
+			    }
+            }
 		
 			#quake-applet {
 			  position: relative;

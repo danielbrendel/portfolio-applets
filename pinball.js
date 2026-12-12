@@ -129,6 +129,12 @@ window.Pinball = class {
 				width: 100%;
 				height: 100%;
 			}
+
+            @media screen and (max-width: 768px) {
+                #column-window-pinball .window-body {
+				    height: 97%;
+			    }
+            }
 		
 			#pinball-applet {
 			  position: relative;

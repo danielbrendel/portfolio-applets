@@ -120,8 +120,14 @@ window.IrcChat = class {
         return `
             #column-window-irc-chat .window-body {
 				width: 100%;
-				height: 100%;
+				height: 100.8%;
 			}
+
+            @media screen and (max-width: 768px) {
+                #column-window-irc-chat .window-body {
+				    height: 98.5%;
+			    }
+            }
 		
 			#irc-chat-applet {
 			  position: relative;
