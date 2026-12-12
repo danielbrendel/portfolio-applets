@@ -111,7 +111,7 @@ window.ChatStrike = class {
 			#column-window-chat-strike .window-body {
 				position: relative;
 				width: 100%;
-				height: 97.6%;
+				height: 97.8%;
 				top: -8px;
 				left: -8px;
 				overflow: hidden;
