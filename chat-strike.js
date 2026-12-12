@@ -43,7 +43,7 @@ window.ChatStrike = class {
 			<iframe src="https://chatstrike.danielbrendel.com/"></iframe>
 		`;
 		
-		if (window.innerWidth < 500) {
+		if (window.innerWidth < 900) {
 			const appwnd = document.querySelector('#column-window-chat-strike');
 			
 			appwnd.style.width = `${window.innerWidth - 50}px`;
@@ -78,8 +78,8 @@ window.ChatStrike = class {
     settings()
     {
         return {
-            wndWidth: '500px',
-            wndHeight: '360px',
+            wndWidth: '900px',
+            wndHeight: '562px',
             btnClose: true,
             btnMaximize: false,
             btnMinimize: false
@@ -111,7 +111,7 @@ window.ChatStrike = class {
 			#column-window-chat-strike .window-body {
 				position: relative;
 				width: 100%;
-				height: 97%;
+				height: 97.6%;
 				top: -8px;
 				left: -8px;
 				overflow: hidden;
