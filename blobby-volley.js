@@ -44,6 +44,17 @@ window.BlobbyVolley = class {
      */
     onShow()
     {
+        if (window.innerWidth < 500) {
+			const appwnd = document.querySelector('#column-window-blobby-volley');
+			
+			appwnd.style.width = `${window.innerWidth - 50}px`;
+			appwnd.style.height = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.width = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.height = `${window.innerWidth - 50}px`;
+			
+			window.setWidgetCentered(appwnd);
+		}
+
 		document.getElementById('blobby-volley-applet').innerHTML = `<iframe 
 			scrolling="no"
 			src="https://blobbyvolley.de/data/bv2browser/index.html">
@@ -118,6 +129,12 @@ window.BlobbyVolley = class {
 				width: 100%;
 				height: 100%;
 			}
+
+            @media screen and (max-width: 768px) {
+                #column-window-blobby-volley .window-body {
+				    height: 96.5%;
+			    }
+            }
 		
 			#blobby-volley-applet {
 			  position: relative;

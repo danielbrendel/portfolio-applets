@@ -44,6 +44,17 @@ window.Minecraft = class {
      */
     onShow()
     {
+        if (window.innerWidth < 500) {
+			const appwnd = document.querySelector('#column-window-minecraft');
+			
+			appwnd.style.width = `${window.innerWidth - 50}px`;
+			appwnd.style.height = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.width = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.height = `${window.innerWidth - 50}px`;
+			
+			window.setWidgetCentered(appwnd);
+		}
+
 		document.getElementById('minecraft-applet').innerHTML = `<iframe 
 			id="minecraft-iframe"
 			src="https://classic.minecraft.net">

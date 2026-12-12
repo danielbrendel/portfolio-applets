@@ -68,6 +68,17 @@ window.Doom = class {
 		} else {
 			window.doom = Dos(document.querySelector('#doom-applet'), gamecfg);
 		}
+
+        if (window.innerWidth < 500) {
+			const appwnd = document.querySelector('#column-window-doom');
+			
+			appwnd.style.width = `${window.innerWidth - 50}px`;
+			appwnd.style.height = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.width = `${window.innerWidth - 50}px`;
+			appwnd.children[0].style.height = `${window.innerWidth - 50}px`;
+			
+			window.setWidgetCentered(appwnd);
+		}
     }
 
     /**
